@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Thành Việt | Interactive Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #060a13;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        /* */
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060a13;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0d9488;
+        }
+
+        /* Glowing Effects */
+        .glow-teal {
+            box-shadow: 0 0 20px rgba(13, 148, 136, 0.3);
+        }
+        .glow-text-teal {
+            text-shadow: 0 0 10px rgba(20, 184, 166, 0.5);
+        }
+        
+        /* Glassmorphism Cards */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(20, 184, 166, 0.15);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-panel:hover {
+            border-color: rgba(20, 184, 166, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(20, 184, 166, 0.1), 0 8px 10px -6px rgba(20, 184, 166, 0.1);
+        }
+
+        /* Scroll Reveal Utility Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation Dots */
+        .dot-active {
+            background-color: #14b8a6 !important;
+            transform: scale(1.3);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- -->
+    <div class="fixed right-5 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col space-y-4">
+        <a href="#home" data-sec="home" class="nav-dot w-3 h-3 rounded-full bg-slate-600 hover:bg-teal-400 transition-all duration-300" title="Trang chủ"></a>
+        <a href="#skills" data-sec="skills" class="nav-dot w-3 h-3 rounded-full bg-slate-600 hover:bg-teal-400 transition-all duration-300" title="Kỹ năng"></a>
+        <a href="#circuit-simulator" data-sec="circuit-simulator" class="nav-dot w-3 h-3 rounded-full bg-slate-600 hover:bg-teal-400 transition-all duration-300" title="Mô phỏng Mạch"></a>
+        <a href="#projects" data-sec="projects" class="nav-dot w-3 h-3 rounded-full bg-slate-600 hover:bg-teal-400 transition-all duration-300" title="Dự án"></a>
+        <a href="#activities" data-sec="activities" class="nav-dot w-3 h-3 rounded-full bg-slate-600 hover:bg-teal-400 transition-all duration-300" title="Hoạt động"></a>
+        <a href="#contact" data-sec="contact" class="nav-dot w-3 h-3 rounded-full bg-slate-600 hover:bg-teal-400 transition-all duration-300" title="Liên hệ"></a>
+    </div>
+
+    <!-- -->
+    <nav class="fixed w-full z-40 transition-all duration-300 bg-[#060a13]/80 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 font-extrabold text-xl tracking-wider text-teal-400 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+                    NTV<span class="text-slate-400">.ENG</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#home" class="hover:text-teal-400 text-slate-300 px-2 py-1 text-sm font-semibold transition">Trang chủ</a>
+                    <a href="#skills" class="hover:text-teal-400 text-slate-300 px-2 py-1 text-sm font-semibold transition">Học vấn & Kỹ năng</a>
+                    <a href="#circuit-simulator" class="hover:text-teal-400 text-slate-300 px-2 py-1 text-sm font-semibold transition">Mô phỏng Mạch</a>
+                    <a href="#projects" class="hover:text-teal-400 text-slate-300 px-2 py-1 text-sm font-semibold transition">Dự án</a>
+                    <a href="#activities" class="hover:text-teal-400 text-slate-300 px-2 py-1 text-sm font-semibold transition">Hoạt động</a>
+                    <a href="#contact" class="bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-900 px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition glow-teal">Liên hệ</a>
+                </div>
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="md:hidden text-slate-400 hover:text-white focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#060a13] border-b border-slate-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#home" class="block text-slate-300 hover:text-teal-400 py-2 text-base font-medium">Trang chủ</a>
+            <a href="#skills" class="block text-slate-300 hover:text-teal-400 py-2 text-base font-medium">Kỹ năng</a>
+            <a href="#circuit-simulator" class="block text-slate-300 hover:text-teal-400 py-2 text-base font-medium">Mô phỏng Mạch</a>
+            <a href="#projects" class="block text-slate-300 hover:text-teal-400 py-2 text-base font-medium">Dự án</a>
+            <a href="#activities" class="block text-slate-300 hover:text-teal-400 py-2 text-base font-medium">Hoạt động</a>
+            <a href="#contact" class="block text-center bg-teal-500 text-slate-900 py-2 rounded-lg text-sm font-bold">Liên hệ</a>
+        </div>
+    </nav>
+
+    <!-- -->
+    <section id="home" class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+        <!-- Interactive Circuit Background -->
+        <canvas id="circuit-canvas" class="absolute inset-0 z-0 opacity-40"></canvas>
+        
+        <!-- Gradient Mesh Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-[#060a13] via-transparent to-[#060a13]/50 pointer-events-none z-10"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 w-full flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-3/5 text-center md:text-left space-y-6">
+                <div class="inline-flex items-center gap-2 bg-teal-950/50 border border-teal-500/30 px-4 py-2 rounded-full text-teal-400 text-xs font-bold tracking-wider uppercase animate-bounce">
+                    <i class="fa-solid fa-microchip"></i> Kỹ sư Điện tử Viễn thông tương lai
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">
+                    Chào bạn, tôi là <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-cyan-400 to-emerald-400 glow-text-teal">
+                        Nguyễn Thành Việt
+                    </span>
+                </h1>
+                
+                <!-- Typing Effect Container -->
+                <h2 class="text-xl sm:text-2xl font-light text-slate-300">
+                    Chuyên ngành: <span id="typing-text" class="text-teal-400 font-semibold border-r-2 border-teal-400 animate-pulse"></span>
+                </h2>
+                
+                <p class="text-slate-400 text-base max-w-lg leading-relaxed">
+                    Đam mê nghiên cứu vật lý bán dẫn, thiết kế PCB, và tối ưu hóa các giải thuật xử lý tín hiệu. Luôn không ngừng tìm tòi giải pháp phần cứng & giải thuật chất lượng cao.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4 pt-4">
+                    <a href="#projects" class="bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 px-8 py-4 rounded-xl font-bold transition shadow-lg flex items-center justify-center gap-2 glow-teal">
+                        <span>Khám phá Dự án</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#circuit-simulator" class="border border-slate-700 hover:border-teal-500 text-slate-300 hover:text-white px-8 py-4 rounded-xl font-bold transition flex items-center justify-center gap-2 bg-slate-900/40 backdrop-blur">
+                        <i class="fa-solid fa-wave-square text-teal-400"></i>
+                        <span>Test mạch 2N3904</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="md:w-2/5 mt-12 md:mt-0 flex justify-center">
+                <!-- Avatar Shield Glow Concept -->
+                <div class="relative group">
+                    <div class="absolute -inset-1.5 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-full blur opacity-40 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+                    <div class="relative w-64 h-64 sm:w-80 sm:h-80 bg-slate-950/80 rounded-full border-4 border-teal-500/20 flex flex-col items-center justify-center overflow-hidden">
+                        <!-- Simulated Tech Graphic inside Avatar -->
+                        <div class="absolute inset-0 opacity-10 flex items-center justify-center">
+                            <svg class="w-full h-full animate-spin [animation-duration:60s]" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="cyan" stroke-width="0.5" stroke-dasharray="5,5"/>
+                                <circle cx="50" cy="50" r="35" fill="none" stroke="teal" stroke-width="0.5" stroke-dasharray="10,5"/>
+                            </svg>
+                        </div>
+                        <i class="fa-solid fa-wave-square text-6xl text-teal-400/30 mb-2 animate-pulse"></i>
+                        <span class="text-xs font-mono text-teal-500/50">Hệ thống viễn thông</span>
+                        <i class="fa-solid fa-microchip text-8xl text-teal-400 animate-pulse mt-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- -->
+    <section id="skills" class="py-24 relative bg-slate-950/50 border-y border-slate-900 reveal">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-400 inline-block">Học Vấn & Kỹ Năng</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-teal-500 to-cyan-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Education Timeline Left -->
+                <div class="space-y-6">
+                    <h3 class="text-xl font-bold text-slate-200 flex items-center gap-3">
+                        <i class="fa-solid fa-graduation-cap text-teal-400"></i> Học vấn & Nền tảng
+                    </h3>
+                    
+                    <div class="glass-panel p-6 rounded-2xl relative overflow-hidden group">
+                        <div class="absolute -right-10 -bottom-10 opacity-5 group-hover:scale-125 transition duration-500 text-teal-400 text-9xl">
+                            <i class="fa-solid fa-university"></i>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 bg-teal-500/10 rounded-xl text-teal-400 border border-teal-500/20">
+                                <i class="fa-solid fa-school text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg text-white">Đại học Bách khoa - Đại học Đà Nẵng</h4>
+                                <p class="text-teal-400 text-sm font-medium">Khoa Điện tử Viễn thông</p>
+                                <p class="text-slate-400 text-xs mt-1">Đào tạo chuyên sâu về xử lý tín hiệu số, thiết kế vi mạch bán dẫn và truyền thông vô tuyến.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-2xl relative overflow-hidden group">
+                        <div class="absolute -right-10 -bottom-10 opacity-5 group-hover:scale-125 transition duration-500 text-teal-400 text-9xl">
+                            <i class="fa-solid fa-language"></i>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 bg-cyan-500/10 rounded-xl text-cyan-400 border border-cyan-500/20">
+                                <i class="fa-solid fa-earth-americas text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg text-white">Ngoại ngữ & Hội nhập</h4>
+                                <p class="text-cyan-400 text-sm font-medium">TOEIC Preparation</p>
+                                <p class="text-slate-400 text-xs mt-1">Luyện tập giao tiếp và đọc hiểu tài liệu kỹ thuật datasheet linh kiện từ các hãng TI, NXP, Infineon.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Skill Bars Right -->
+                <div class="space-y-6">
+                    <h3 class="text-xl font-bold text-slate-200 flex items-center gap-3">
+                        <i class="fa-solid fa-laptop-code text-teal-400"></i> Công cụ & Ngôn ngữ
+                    </h3>
+                    
+                    <div class="glass-panel p-6 rounded-2xl space-y-6">
+                        <!-- Skill item 1 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-semibold text-slate-300 flex items-center gap-2">
+                                    <i class="fa-solid fa-code text-teal-400 text-xs"></i> C++ & Thuật toán (DSA)
+                                </span>
+                                <span class="text-xs font-mono text-teal-400 font-bold">85%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2.5 overflow-hidden border border-slate-800">
+                                <div class="skill-progress bg-gradient-to-r from-teal-500 to-cyan-500 h-2.5 rounded-full w-0 transition-all duration-1000 ease-out" data-target="85%"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Skill item 2 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-semibold text-slate-300 flex items-center gap-2">
+                                    <i class="fa-solid fa-compass-drafting text-teal-400 text-xs"></i> OrCAD & PSpice (Mô phỏng)
+                                </span>
+                                <span class="text-xs font-mono text-teal-400 font-bold">80%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2.5 overflow-hidden border border-slate-800">
+                                <div class="skill-progress bg-gradient-to-r from-teal-500 to-cyan-500 h-2.5 rounded-full w-0 transition-all duration-1000 ease-out" data-target="80%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill item 3 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-semibold text-slate-300 flex items-center gap-2">
+                                    <i class="fa-brands fa-github text-teal-400 text-xs"></i> Git / GitHub Version Control
+                                </span>
+                                <span class="text-xs font-mono text-teal-400 font-bold">75%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2.5 overflow-hidden border border-slate-800">
+                                <div class="skill-progress bg-gradient-to-r from-teal-500 to-cyan-500 h-2.5 rounded-full w-0 transition-all duration-1000 ease-out" data-target="75%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skill item 4 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-semibold text-slate-300 flex items-center gap-2">
+                                    <i class="fa-solid fa-vial text-teal-400 text-xs"></i> Đo lường & Lab Hardware (Oscilloscope)
+                                </span>
+                                <span class="text-xs font-mono text-teal-400 font-bold">80%</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2.5 overflow-hidden border border-slate-800">
+                                <div class="skill-progress bg-gradient-to-r from-teal-500 to-cyan-500 h-2.5 rounded-full w-0 transition-all duration-1000 ease-out" data-target="80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- -->
+    <section id="circuit-simulator" class="py-24 relative bg-[#090f1d] border-b border-slate-900 reveal">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center gap-1.5 bg-cyan-950/50 border border-cyan-500/30 px-3 py-1.5 rounded-full text-cyan-400 text-xs font-bold tracking-wider uppercase mb-2">
+                    <i class="fa-solid fa-circle animate-pulse text-red-500"></i> Bản demo mô phỏng phần cứng
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-cyan-400 to-blue-400">
+                    Phòng Thí Nghiệm Ảo: Mạch Khuếch Đại 2N3904
+                </h2>
+                <p class="text-slate-400 max-w-xl mx-auto mt-3 text-sm">
+                    Điều khiển trực quan các thông số đầu vào của mạch cực phát chung (Common Emitter) và quan sát dạng sóng ngõ ra thông qua máy hiện sóng mô phỏng của chúng tôi.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Lab Controls panel -->
+                <div class="lg:col-span-4 glass-panel p-6 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-teal-400 flex items-center gap-2 mb-4 border-b border-slate-800 pb-2">
+                            <i class="fa-solid fa-sliders"></i> Bộ điều khiển tín hiệu
+                        </h3>
+                        
+                        <div class="space-y-6">
+                            <!-- Slider Tần Số -->
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-xs font-bold">
+                                    <span class="text-slate-300">Tần số (Frequency):</span>
+                                    <span class="text-teal-400"><span id="freq-val">10</span> Hz</span>
+                                </div>
+                                <input id="freq-slider" type="range" min="1" max="50" value="10" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-teal-500">
+                            </div>
+                            
+                            <!-- Slider Hệ số khuếch đại -->
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-xs font-bold">
+                                    <span class="text-slate-300">Hệ số khuếch đại (Gain):</span>
+                                    <span class="text-cyan-400"><span id="gain-val">50</span>x</span>
+                                </div>
+                                <input id="gain-slider" type="range" min="10" max="100" value="50" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500">
+                            </div>
+
+                            <!-- DC Bias voltage select -->
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-slate-300 block">Nguồn cấp Vcc:</label>
+                                <select id="vcc-select" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs font-semibold text-slate-300 focus:border-teal-500 focus:outline-none">
+                                    <option value="5">5V (DC power GW GPS-2303)</option>
+                                    <option value="9" selected>9V (DC power GW GPS-2303)</option>
+                                    <option value="12">12V (DC power GW GPS-2303)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Schematic Diagram -->
+                    <div class="mt-8 pt-4 border-t border-slate-800">
+                        <span class="text-xs text-slate-400 block mb-2 font-mono">SƠ ĐỒ NGUYÊN LÝ KHUẾCH ĐẠI 2N3904</span>
+                        <div class="bg-slate-900/60 p-3 rounded-lg border border-slate-800 flex items-center justify-center gap-4 text-xs font-mono text-teal-500">
+                            <div class="text-center">
+                                <i class="fa-solid fa-bolt text-xl mb-1 animate-pulse"></i>
+                                <p class="text-[10px]">Vin (Sine)</p>
+                            </div>
+                            <div class="text-slate-500">➔</div>
+                            <div class="text-center">
+                                <span class="border border-teal-500/30 px-2 py-0.5 rounded text-[10px]">CE Amp</span>
+                                <p class="text-[10px] mt-1">2N3904</p>
+                            </div>
+                            <div class="text-slate-500">➔</div>
+                            <div class="text-center text-cyan-400">
+                                <i class="fa-solid fa-wave-square text-xl mb-1"></i>
+                                <p class="text-[10px]">Vout (Inverted)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Osciloscope screen and output -->
+                <div class="lg:col-span-8 glass-panel p-6 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono text-slate-400 flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                                CH1: Kênh Ngõ Vào | CH2: Kênh Ngõ Ra (Nghịch Đảo)
+                            </span>
+                            <div class="flex gap-2">
+                                <span class="w-2 h-2 rounded-full bg-red-500" title="Chế độ mô phỏng trực tuyến"></span>
+                                <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+                                <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                            </div>
+                        </div>
+
+                        <!-- Scope screen element -->
+                        <div class="relative bg-[#04080e] border-2 border-slate-800 rounded-xl overflow-hidden aspect-[16/9]">
+                            <!-- Grid Overlay inside Scope -->
+                            <div class="absolute inset-0 bg-grid opacity-20 pointer-events-none" style="background-image: linear-gradient(to right, #1e293b 1px, transparent 1px), linear-gradient(to bottom, #1e293b 1px, transparent 1px); background-size: 40px 40px;"></div>
+                            
+                            <!-- Drawing Canvas for Signal Waveforms -->
+                            <canvas id="scope-canvas" class="absolute inset-0 w-full h-full z-10"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Virtual LED indicator and telemetry -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-4 border-t border-slate-800 text-center">
+                        <div class="p-2 bg-slate-900/40 rounded-xl border border-slate-800/60">
+                            <span class="text-[10px] uppercase text-slate-500 font-bold block">Tín hiệu Led (Vout)</span>
+                            <span id="virtual-led" class="inline-block w-4 h-4 rounded-full bg-red-600 transition-all duration-100 glow-red mt-1 shadow-[0_0_15px_rgba(239,68,68,0.5)]"></span>
+                        </div>
+                        <div class="p-2 bg-slate-900/40 rounded-xl border border-slate-800/60">
+                            <span class="text-[10px] uppercase text-slate-500 font-bold block">Dạng sóng đầu ra</span>
+                            <span class="text-xs font-mono text-cyan-400 font-bold block mt-1">Nghịch Pha (180°)</span>
+                        </div>
+                        <div class="p-2 bg-slate-900/40 rounded-xl border border-slate-800/60">
+                            <span class="text-[10px] uppercase text-slate-500 font-bold block">Độ lợi tối đa</span>
+                            <span id="max-gain-label" class="text-xs font-mono text-teal-400 font-bold block mt-1">45 dB</span>
+                        </div>
+                        <div class="p-2 bg-slate-900/40 rounded-xl border border-slate-800/60">
+                            <span class="text-[10px] uppercase text-slate-500 font-bold block">Độ chính xác mô phỏng</span>
+                            <span class="text-xs font-mono text-amber-500 font-bold block mt-1">± 2.5%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- -->
+    <section id="projects" class="py-24 relative bg-slate-950/30 reveal">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-400 inline-block">Dự Án Tiêu Biểu</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-teal-500 to-cyan-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-panel rounded-2xl overflow-hidden flex flex-col justify-between h-full group">
+                    <div>
+                        <div class="relative overflow-hidden h-48 bg-slate-900 flex items-center justify-center border-b border-slate-800/80">
+                            <div class="absolute inset-0 bg-gradient-to-br from-teal-500/10 to-transparent z-0"></div>
+                            <i class="fa-solid fa-microchip text-6xl text-teal-400 group-hover:scale-110 transition duration-500 z-10"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-[10px] font-bold text-teal-400 bg-teal-950/50 border border-teal-500/30 px-2.5 py-0.5 rounded-full uppercase">Phần Cứng</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-white mb-2">Mạch Khuếch Đại (Common Emitter)</h3>
+                            <p class="text-slate-400 text-sm line-clamp-3 mb-4">
+                                Thiết kế mô phỏng mạch khuếch đại cực phát chung sử dụng transistor 2N3904 trên breadboard. Đo kiểm sóng thực tế với dao động ký.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openModal('modal-project1')" class="w-full text-center bg-slate-900 hover:bg-teal-500/10 text-teal-400 font-semibold py-2.5 px-4 rounded-xl text-xs border border-teal-500/20 hover:border-teal-500/50 transition">
+                            Xem chi tiết cấu hình
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-panel rounded-2xl overflow-hidden flex flex-col justify-between h-full group">
+                    <div>
+                        <div class="relative overflow-hidden h-48 bg-slate-900 flex items-center justify-center border-b border-slate-800/80">
+                            <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-transparent z-0"></div>
+                            <i class="fa-solid fa-chart-line text-6xl text-cyan-400 group-hover:scale-110 transition duration-500 z-10"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-[10px] font-bold text-cyan-400 bg-cyan-950/50 border border-cyan-500/30 px-2.5 py-0.5 rounded-full uppercase">Nghiên Cứu</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-white mb-2">Phân Tích Thống Kê Kỹ Thuật</h3>
+                            <p class="text-slate-400 text-sm line-clamp-3 mb-4">
+                                So sánh tác động của hai phương pháp rót nhằm bảo toàn hàm lượng CO2 trong thức uống ở 12°C thông qua kiểm định thống kê.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openModal('modal-project2')" class="w-full text-center bg-slate-900 hover:bg-cyan-500/10 text-cyan-400 font-semibold py-2.5 px-4 rounded-xl text-xs border border-cyan-500/20 hover:border-cyan-500/50 transition">
+                            Xem báo cáo số liệu
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-panel rounded-2xl overflow-hidden flex flex-col justify-between h-full group">
+                    <div>
+                        <div class="relative overflow-hidden h-48 bg-slate-900 flex items-center justify-center border-b border-slate-800/80">
+                            <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-transparent z-0"></div>
+                            <i class="fa-solid fa-code text-6xl text-emerald-400 group-hover:scale-110 transition duration-500 z-10"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-[10px] font-bold text-emerald-400 bg-emerald-950/50 border border-emerald-500/30 px-2.5 py-0.5 rounded-full uppercase">Phần Mềm</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-white mb-2">Thuật Toán C++ (Project-PBL)</h3>
+                            <p class="text-slate-400 text-sm line-clamp-3 mb-4">
+                                Tối ưu hóa các bài toán về cấu trúc dữ liệu, thuật toán đồ thị đường đi ngắn nhất và cây nhị phân, quản lý mã nguồn trực quan bằng Git.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openModal('modal-project3')" class="w-full text-center bg-slate-900 hover:bg-emerald-500/10 text-emerald-400 font-semibold py-2.5 px-4 rounded-xl text-xs border border-emerald-500/20 hover:border-emerald-500/50 transition">
+                            Xem mã nguồn mẫu
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- -->
+    <section id="activities" class="py-24 relative bg-[#090f1d] reveal">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-400 inline-block">Hoạt Động Trải Nghiệm</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-teal-500 to-cyan-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="relative border-l-2 border-slate-800 ml-4 md:ml-6">
+                <!-- Timeline Item 1 -->
+                <div class="mb-12 ml-6 relative group">
+                    <div class="absolute -left-10 w-8 h-8 rounded-full bg-slate-950 border-2 border-teal-500 flex items-center justify-center text-teal-400 group-hover:bg-teal-500 group-hover:text-slate-950 transition duration-300">
+                        <i class="fa-solid fa-graduation-cap text-xs"></i>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl">
+                        <span class="text-xs font-bold text-teal-400 font-mono">PIONEER ACADEMY</span>
+                        <h3 class="text-lg font-bold text-white mt-1">Câu Lạc Bộ Nghiên Cứu Khoa Học Pioneer</h3>
+                        <p class="text-slate-400 text-sm mt-2">
+                            Thành viên tích cực nghiên cứu, hỗ trợ các lớp đàn em khóa dưới tiếp cận linh kiện mạch điện tử thực tế và định hướng phát triển thuật toán.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="mb-12 ml-6 relative group">
+                    <div class="absolute -left-10 w-8 h-8 rounded-full bg-slate-950 border-2 border-cyan-500 flex items-center justify-center text-cyan-400 group-hover:bg-cyan-500 group-hover:text-slate-950 transition duration-300">
+                        <i class="fa-solid fa-trophy text-xs"></i>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl">
+                        <span class="text-xs font-bold text-cyan-400 font-mono">HACKATHON / EVENT</span>
+                        <h3 class="text-lg font-bold text-white mt-1">Hội thao & Cuộc thi Khoa học</h3>
+                        <ul class="list-disc list-inside text-slate-400 text-sm mt-2 space-y-1">
+                            <li>Tham gia Asian Hackathon for Green Future 2026.</li>
+                            <li>Tham gia vòng sơ khảo ETE Got Talent 2025.</li>
+                            <li>Hoàn thành xuất sắc khóa đào tạo về kết cấu bền vững Polaris Đà Nẵng.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="mb-12 ml-6 relative group">
+                    <div class="absolute -left-10 w-8 h-8 rounded-full bg-slate-950 border-2 border-emerald-500 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500 group-hover:text-slate-950 transition duration-300">
+                        <i class="fa-solid fa-heart text-xs"></i>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl">
+                        <span class="text-xs font-bold text-emerald-400 font-mono">VOLUNTEER</span>
+                        <h3 class="text-lg font-bold text-white mt-1">Chiến dịch "Make the World Cleaner"</h3>
+                        <p class="text-slate-400 text-sm mt-2">
+                            Thực hiện thu gom và phân loại rác tái chế bảo vệ cảnh quan bãi biển và môi trường thiên nhiên tại khu vực Đà Nẵng.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- -->
+    <section id="contact" class="py-24 relative bg-slate-950 border-t border-slate-900 reveal">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-400 inline-block">Kết Nối Với Tôi</h2>
+            <p class="text-slate-400 max-w-xl mx-auto">
+                Tôi luôn hào hứng tìm kiếm các cơ hội thực tập, nâng cao tay nghề thực tiễn tại các doanh nghiệp điện tử và công nghệ phần mềm. Hãy liên hệ với tôi!
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto pt-4">
+                <button onclick="copyToClipboard('viet.nguyen@email.com')" class="glass-panel p-5 rounded-2xl flex items-center justify-between group hover:border-teal-500/50">
+                    <div class="flex items-center gap-4 text-left">
+                        <div class="w-12 h-12 bg-teal-500/10 rounded-xl flex items-center justify-center text-teal-400">
+                            <i class="fa-solid fa-envelope text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-500 font-bold block uppercase">Email liên hệ</span>
+                            <span class="text-sm font-semibold text-slate-300 group-hover:text-teal-400 transition">viet.nguyen@email.com</span>
+                        </div>
+                    </div>
+                    <i class="fa-regular fa-copy text-slate-500 group-hover:text-teal-400"></i>
+                </button>
+
+                <div class="glass-panel p-5 rounded-2xl flex items-center gap-4 text-left">
+                    <div class="w-12 h-12 bg-cyan-500/10 rounded-xl flex items-center justify-center text-cyan-400">
+                        <i class="fa-solid fa-location-dot text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 font-bold block uppercase">Địa bàn sinh sống</span>
+                        <span class="text-sm font-semibold text-slate-300">Đà Nẵng, Việt Nam</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social handles with links -->
+            <div class="flex justify-center gap-6 pt-6">
+                <a href="#" class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-teal-400 hover:border-teal-500 transition-all duration-300">
+                    <i class="fa-brands fa-github text-xl"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-teal-400 hover:border-teal-500 transition-all duration-300">
+                    <i class="fa-solid fa-code text-lg"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-teal-400 hover:border-teal-500 transition-all duration-300">
+                    <i class="fa-brands fa-linkedin-in text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black py-8 border-t border-slate-950 text-center text-slate-600 text-xs font-mono">
+        <p>&copy; 2026 Nguyễn Thành Việt. Developed with Dynamic Tech Interactive Effects.</p>
+    </footer>
+
+    <!-- -->
+    <!-- Modal Project 1 -->
+    <div id="modal-project1" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 px-4">
+        <div class="glass-panel w-full max-w-2xl rounded-3xl overflow-hidden p-6 relative">
+            <button onclick="closeModal('modal-project1')" class="absolute top-4 right-4 text-slate-400 hover:text-white transition">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 class="text-2xl font-bold text-teal-400 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-microchip"></i> Mạch CE Transistor 2N3904
+            </h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                Dự án thiết kế mô phỏng và thi công bảng mạch thực tế sử dụng bóng bán dẫn 2N3904 để khuếch đại tín hiệu tần số âm tần (Audio Range).
+            </p>
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 mb-4 text-xs font-mono text-slate-400 space-y-2">
+                <p><strong class="text-white">● Trạng thái:</strong> Đo lường hoàn tất, méo dạng &lt; 3%</p>
+                <p><strong class="text-white">● Linh kiện chính:</strong> Transistor 2N3904, tụ điện 10uF, điện trở phân áp</p>
+                <p><strong class="text-white">● Thiết bị đo:</strong> GW Instek GDS-1000B Oscilloscope, GPS-2303 DC Source</p>
+            </div>
+            <button onclick="closeModal('modal-project1')" class="w-full bg-teal-500 text-slate-950 font-bold py-2.5 rounded-xl text-xs hover:bg-teal-400 transition">Đóng hộp thoại</button>
+        </div>
+    </div>
+
+    <!-- Modal Project 2 -->
+    <div id="modal-project2" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 px-4">
+        <div class="glass-panel w-full max-w-2xl rounded-3xl overflow-hidden p-6 relative">
+            <button onclick="closeModal('modal-project2')" class="absolute top-4 right-4 text-slate-400 hover:text-white transition">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 class="text-2xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-chart-line"></i> Phân Tích Thống Kê CO2
+            </h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                Báo cáo xử lý số liệu bằng ngôn ngữ lập trình thống kê để tìm ra mối tương quan giữa phương pháp rót chất lỏng và lượng sủi bọt CO2 còn lại trong nước giải khát ở 12°C.
+            </p>
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 mb-4 text-xs font-mono text-slate-400 space-y-2">
+                <p><strong class="text-white">● Kiểm định:</strong> T-test so sánh hai nhóm trung bình độc lập</p>
+                <p><strong class="text-white">● Khoảng tin cậy:</strong> 95% CI chứng minh phương pháp rót nghiêng bảo toàn CO2 tốt hơn</p>
+                <p><strong class="text-white">● Công cụ:</strong> R-Studio, Minitab</p>
+            </div>
+            <button onclick="closeModal('modal-project2')" class="w-full bg-cyan-500 text-slate-950 font-bold py-2.5 rounded-xl text-xs hover:bg-cyan-400 transition">Đóng hộp thoại</button>
+        </div>
+    </div>
+
+    <!-- Modal Project 3 -->
+    <div id="modal-project3" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 px-4">
+        <div class="glass-panel w-full max-w-2xl rounded-3xl overflow-hidden p-6 relative">
+            <button onclick="closeModal('modal-project3')" class="absolute top-4 right-4 text-slate-400 hover:text-white transition">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 class="text-2xl font-bold text-emerald-400 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-terminal"></i> Thuật toán C++ cấu trúc dữ liệu
+            </h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                Kho lưu trữ (repository) chứa các lớp thuật toán C++ phục vụ tối ưu hóa định tuyến tín hiệu và duyệt cây nhị phân cân bằng (AVL Tree).
+            </p>
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 mb-4 text-xs font-mono text-emerald-400 space-y-1 overflow-x-auto">
+                <p class="text-slate-500">// Demo Code cấu trúc Tree</p>
+                <p>struct Node {</p>
+                <p class="pl-4">int data;</p>
+                <p class="pl-4">Node* left;</p>
+                <p class="pl-4">Node* right;</p>
+                <p>};</p>
+                <p>void preOrder(Node* root) { ... }</p>
+            </div>
+            <button onclick="closeModal('modal-project3')" class="w-full bg-emerald-500 text-slate-950 font-bold py-2.5 rounded-xl text-xs hover:bg-emerald-400 transition">Đóng hộp thoại</button>
+        </div>
+    </div>
+
+    <!-- -->
+    <div id="toast" class="fixed bottom-5 left-5 z-50 bg-teal-500 text-slate-950 font-bold text-sm px-6 py-3.5 rounded-xl shadow-2xl translate-y-24 opacity-0 transition-all duration-300 flex items-center gap-2">
+        <i class="fa-solid fa-check-double"></i>
+        <span id="toast-msg">Đã sao chép thành công!</span>
+    </div>
+
+    <!-- -->
+    <script>
+        // 1. Interactive Circuit Canvas (Microchip Nodes Effect)
+        const canvas = document.getElementById('circuit-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        const nodes = [];
+        const maxNodes = 65;
+        const connectionDistance = 140;
+        let mouseX = null;
+        let mouseY = null;
+
+        class CircuitNode {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.6;
+                this.vy = (Math.random() - 0.5) * 0.6;
+                this.radius = Math.random() * 2 + 1.5;
+                this.brightness = Math.random() * 0.5 + 0.3;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Bounce boundaries
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(20, 184, 166, ${this.brightness})`;
+                ctx.fill();
+            }
+        }
+
+        function initCanvas() {
+            nodes.length = 0;
+            for (let i = 0; i < maxNodes; i++) {
+                nodes.push(new CircuitNode());
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Update & Draw nodes
+            nodes.forEach(node => {
+                node.update();
+                node.draw();
+            });
+
+            // Connect nodes with orthogonal circuit line style
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const dx = nodes[i].x - nodes[j].x;
+                    const dy = nodes[i].y - nodes[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < connectionDistance) {
+                        const alpha = (1 - dist / connectionDistance) * 0.15;
+                        ctx.strokeStyle = `rgba(13, 148, 136, ${alpha})`;
+                        ctx.lineWidth = 1;
+
+                        // Tech orthogonal circuit drawing style (90 deg joints)
+                        ctx.beginPath();
+                        ctx.moveTo(nodes[i].x, nodes[i].y);
+                        ctx.lineTo(nodes[i].x + dx * 0.5, nodes[i].y);
+                        ctx.lineTo(nodes[j].x, nodes[j].y);
+                        ctx.stroke();
+                    }
+                }
+
+                // Connect to mouse pointer
+                if (mouseX && mouseY) {
+                    const dx = nodes[i].x - mouseX;
+                    const dy = nodes[i].y - mouseY;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < connectionDistance * 1.2) {
+                        const alpha = (1 - dist / (connectionDistance * 1.2)) * 0.25;
+                        ctx.strokeStyle = `rgba(34, 211, 238, ${alpha})`;
+                        ctx.beginPath();
+                        ctx.moveTo(nodes[i].x, nodes[i].y);
+                        ctx.lineTo(mouseX, mouseY);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(animateCanvas);
+        }
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initCanvas();
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        window.addEventListener('mouseleave', () => {
+            mouseX = null;
+            mouseY = null;
+        });
+
+
+        // 2. Typing Effect (Hiệu ứng gõ chữ giới thiệu)
+        const typingText = document.getElementById('typing-text');
+        const roles = [
+            "Hệ Thống Nhúng & C++", 
+            "Thiết Kế Mạch OrCAD/PSpice", 
+            "Phân Tích Số Liệu Kỹ Thuật"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                typingText.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingText.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typingSpeed = isDeleting ? 40 : 100;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                typingSpeed = 2000; // Hold at full text
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                typingSpeed = 500; // Transition delay
+            }
+
+            setTimeout(type, typingSpeed);
+        }
+
+
+        // 3. Lab Oscilloscope Simulation Logic (Trình mô phỏng Scope ảo)
+        const scopeCanvas = document.getElementById('scope-canvas');
+        const sCtx = scopeCanvas.getContext('2d');
+        const freqSlider = document.getElementById('freq-slider');
+        const gainSlider = document.getElementById('gain-slider');
+        const freqVal = document.getElementById('freq-val');
+        const gainVal = document.getElementById('gain-val');
+        const vccSelect = document.getElementById('vcc-select');
+        const maxGainLabel = document.getElementById('max-gain-label');
+        const virtualLed = document.getElementById('virtual-led');
+
+        let sWidth = scopeCanvas.width = scopeCanvas.parentElement.clientWidth;
+        let sHeight = scopeCanvas.height = scopeCanvas.parentElement.clientHeight;
+
+        let animationFrameId;
+        let offset = 0;
+
+        function drawScopeWaveform() {
+            sCtx.clearRect(0, 0, sWidth, sHeight);
+            
+            const frequency = parseFloat(freqSlider.value);
+            const gain = parseFloat(gainSlider.value);
+            const vcc = parseFloat(vccSelect.value);
+
+            // Update indicators on UI
+            freqVal.textContent = frequency;
+            gainVal.textContent = gain;
+            
+            // Gain dB calculation representation
+            const computedDb = Math.round(20 * Math.log10(gain) + (vcc * 0.5));
+            maxGainLabel.textContent = `${computedDb} dB`;
+
+            const midY = sHeight / 2;
+
+            // Update virtual LED intensity based on output amplitude
+            const intensity = Math.abs(Math.sin(offset * 0.2)) * (gain / 100);
+            virtualLed.style.backgroundColor = `rgba(239, 68, 68, ${0.2 + intensity * 0.8})`;
+            virtualLed.style.boxShadow = `0 0 ${5 + intensity * 15}px rgba(239, 68, 68, ${intensity})`;
+
+            // Draw CH1: Input Wave (Yellow - original small sine)
+            sCtx.beginPath();
+            sCtx.strokeStyle = '#f59e0b'; // Yellow Amber
+            sCtx.lineWidth = 2;
+            for (let x = 0; x < sWidth; x++) {
+                const angle = (x / sWidth) * Math.PI * 2 * (frequency * 0.5) + offset;
+                // Tiny amplitude for raw input signal
+                const y = midY + Math.sin(angle) * 15;
+                if (x === 0) sCtx.moveTo(x, y);
+                else sCtx.lineTo(x, y);
+            }
+            sCtx.stroke();
+
+            // Draw CH2: Output Wave (Cyan - amplified and inverted 180 degrees)
+            sCtx.beginPath();
+            sCtx.strokeStyle = '#06b6d4'; // Cyan
+            sCtx.lineWidth = 3;
+            for (let x = 0; x < sWidth; x++) {
+                const angle = (x / sWidth) * Math.PI * 2 * (frequency * 0.5) + offset;
+                // Amplified amplitude, inverted sine (-Math.sin) to simulate 180 phase shift in CE
+                const amplitude = (gain / 100) * (midY - 15) * (vcc / 12);
+                const y = midY - Math.sin(angle) * amplitude;
+                if (x === 0) sCtx.moveTo(x, y);
+                else sCtx.lineTo(x, y);
+            }
+            sCtx.stroke();
+
+            // Offset to animate movement
+            offset += (frequency * 0.005);
+            animationFrameId = requestAnimationFrame(drawScopeWaveform);
+        }
+
+        // Handle canvas resize on screen orientation changes
+        window.addEventListener('resize', () => {
+            sWidth = scopeCanvas.width = scopeCanvas.parentElement.clientWidth;
+            sHeight = scopeCanvas.height = scopeCanvas.parentElement.clientHeight;
+        });
+
+
+        // 4. Scroll Reveal & Scroll Dots Navigation Indicator
+        const sections = document.querySelectorAll('section');
+        const navDots = document.querySelectorAll('.nav-dot');
+        const revealElements = document.querySelectorAll('.reveal');
+
+        function scrollSpier() {
+            let current = "";
+            const scrollPos = window.scrollY + window.innerHeight * 0.3;
+
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (scrollPos >= sectionTop) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navDots.forEach((dot) => {
+                dot.classList.remove("dot-active");
+                if (dot.getAttribute("data-sec") === current) {
+                    dot.classList.add("dot-active");
+                }
+            });
+
+            // Reveal Animation triggers
+            revealElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (elementTop < windowHeight * 0.85) {
+                    el.classList.add('active');
+                    
+                    // Populate skill progress indicators inside active section
+                    if (el.id === 'skills') {
+                        const progresses = el.querySelectorAll('.skill-progress');
+                        progresses.forEach(p => {
+                            p.style.width = p.getAttribute('data-target');
+                        });
+                    }
+                }
+            });
+        }
+
+
+        // 5. Modals Management (Quản lý các Hộp thoại Chi tiết)
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('pointer-events-none');
+            modal.classList.add('opacity-100');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('pointer-events-none');
+            modal.classList.remove('opacity-100');
+        }
+
+
+        // 6. Clipboard Copy & Toast Notice (Sao chép email, không dùng alert)
+        function copyToClipboard(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            // Pop toast alert
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = `Đã sao chép: ${text}`;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+
+        // Mobile menu toggle
+        const mobBtn = document.getElementById('mobile-menu-btn');
+        const mobMenu = document.getElementById('mobile-menu');
+        mobBtn.addEventListener('click', () => {
+            mobMenu.classList.toggle('hidden');
+        });
+
+
+        // 7. Initialize everything on load
+        window.onload = function() {
+            initCanvas();
+            animateCanvas();
+            type();
+            drawScopeWaveform();
+            window.addEventListener('scroll', scrollSpier);
+            scrollSpier(); // trigger once to set initial page state
+        };
+    </script>
+</body>
+</html>
